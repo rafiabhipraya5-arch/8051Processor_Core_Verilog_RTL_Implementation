@@ -29,7 +29,8 @@ wire [7:0] addr8;
 wire [15:0] addr16;  	
 
 wire ram_read;
-wire ram_write;
+wire flush, rom_read, i_ram_read, e_ram_read;
+assign eram_read_data = 8'h00;   // belum ada RAM eksternal
 
 wire [5:0] ctrl1;
 reg [5:0] ctrl2,ctrl3;
