@@ -1,0 +1,1 @@
+PROJECT_SOURCES = tt_um_lolibok_8051.v top.v instruction_fetch.v rom.v decoder.v opAddress.v opReceive.v alu.v writeBack.v ramController.v ram.v pc_module.v
