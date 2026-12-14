@@ -110,7 +110,7 @@ end
 
 always@(*)
 begin
-        casex (ins0) /* synopsys parallel_case */
+        casex (ins0)
           `ACALL  : op_length = 2'h2;
           `AJMP   : op_length = 2'h2;
 
@@ -548,5 +548,3 @@ endcase
 end
 
 endmodule
-
-
