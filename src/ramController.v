@@ -28,7 +28,7 @@ localparam INIT = 2'b00, FETCH_R0 = 2'b01, FETCH_R1 = 2'b10, VALID = 2'b11;
 
 reg [1:0] state, next_state, prev_state;
 
-ram ram(clk,rst,Read,R_addr,R_data,write,w_addr,w_data);
+ram_internal ram(clk,rst,Read,R_addr,R_data,write,w_addr,w_data);
 
 assign r_data = R_data;
 
