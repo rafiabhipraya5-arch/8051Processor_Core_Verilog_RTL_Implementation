@@ -1,6 +1,6 @@
 
 
-module ram(clk,rst,read,r_addr,r_data,write,w_addr,w_data);
+module ram_internal(clk,rst,read,r_addr,r_data,write,w_addr,w_data);
 
 input clk, rst;
 input read,write;
