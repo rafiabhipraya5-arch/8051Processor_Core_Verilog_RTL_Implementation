@@ -8,7 +8,8 @@ input rst,clk;
 wire [7:0] ins0,ins1,ins2;
 
 //wire [7:0] DPTRL,DPTRH,PCL,PCH,SP,ACC,B,PSW;
-wire [7:0] SP,ACC,B,PSW;
+wire [7:0] ACC,B,PSW;
+wire [15:0] SP;
 wire [15:0] DPTR, PC;
 wire [7:0] R1,R0;
 
