@@ -1,3 +1,5 @@
+/* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off UNUSEDPARAM */
 `include "defines.v"
 module ramController(clk,rst,addr8,addr16,read,r_data,w_addr,write,w_data,next_bank,R0,R1,R0_valid,R1_valid,R_invalid);
 
@@ -115,4 +117,5 @@ always@(posedge clk)
 	else if (bank != next_bank) bank <= next_bank;
 
 endmodule
-
+/* verilator lint_on UNUSEDPARAM */
+/* verilator lint_on UNUSEDSIGNAL */
