@@ -1,3 +1,5 @@
+/* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off UNUSEDPARAM */
 `include "defines.v"
 module writeBack(clk,rst,data,source4,dest4,mem_data,mem_write,mem_addr,nop);
 
@@ -27,6 +29,5 @@ always@(*) begin
 end
 
 endmodule
-
-
-
+/* verilator lint_on UNUSEDPARAM */
+/* verilator lint_on UNUSEDSIGNAL */
