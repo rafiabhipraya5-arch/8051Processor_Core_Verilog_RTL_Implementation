@@ -1,11 +1,16 @@
-## How it works
+# 8051 Processor Core
 
-Core 8051 dengan pipeline. Program tersimpan di `rom.v`, isi register ACC tampil di `uo_out`.
+A Verilog-based implementation of an 8051 processor core developed as part of a digital IC design project at Universitas Diponegoro.
 
-## How to test
+The project explores processor architecture, RTL design, functional simulation, and ASIC implementation using the Tiny Tapeout platform.
 
-Beri clock 10 MHz lalu reset. Program contoh menghitung 5 + 3, sehingga `uo_out` menjadi 0x08.
+**Key Features**
+- Modular processor architecture.
+- Verilog HDL implementation.
+- Internal ROM and RAM.
+- Arithmetic and logic operations.
+- Accumulator output for result monitoring.
 
-## External hardware
+**Technology:** Verilog HDL · RTL Design · ASIC · Tiny Tapeout
 
-LED pada `uo_out`.
+**Institution:** Universitas Diponegoro
