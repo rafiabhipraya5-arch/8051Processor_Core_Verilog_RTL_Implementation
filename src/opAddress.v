@@ -1,3 +1,5 @@
+/* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off UNUSEDPARAM */
 
 `include "defines.v"
 module opAddress(clk,rst,source0,dest0,source1,dest1,dest2,dest3,dest4,R0,R1,R0_valid,R1_valid,R_invalid,addr8,addr16,rom_read,i_ram_read,e_ram_read,bank,stall,stall_alu,stall_dec_addr,nop_dec,nop2,nop3,nop4,stall_hz,stall_prev);
@@ -251,5 +253,5 @@ else
 end
 
 endmodule
-
-
+/* verilator lint_on UNUSEDPARAM */
+/* verilator lint_on UNUSEDSIGNAL */
