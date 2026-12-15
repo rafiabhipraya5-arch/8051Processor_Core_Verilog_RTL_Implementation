@@ -14,6 +14,8 @@ This project focuses on the development of an 8051-based processor core using a 
 
 The project explores the digital IC design process, from RTL development and functional verification to physical ASIC implementation.
 
+![Project Documentation](docs/img.jpeg)
+
 ## Architecture
 
 The processor consists of several interconnected functional modules:
