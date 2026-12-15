@@ -1,3 +1,5 @@
+/* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off UNUSEDPARAM */
 `include "defines.v"
 module opReceive(clk,rst,iram_data,eram_data,operand,source2,nop);
 
@@ -35,6 +37,5 @@ always@(posedge clk)
 	//else operand <= 8'b0;
 
 endmodule
-
-
-
+/* verilator lint_on UNUSEDPARAM */
+/* verilator lint_on UNUSEDSIGNAL */
