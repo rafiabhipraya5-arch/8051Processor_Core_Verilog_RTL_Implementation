@@ -1,3 +1,5 @@
+/* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off UNUSEDPARAM */
 module alu(
      input clk,
      input reset,
@@ -25,7 +27,7 @@ module alu(
 	always@(posedge clk)stall_alu_out<=1'b0;
 	
 	wire [2:0] unit_select;
-	wire [3:0] operation_select;
+	wire [2:0] operation_select;
 
 	wire c_in,ac_in,f0_in,ov_in,p_in;
 	wire [1:0] rs_in;
@@ -396,6 +398,7 @@ module alu(
 							
 						end
 						
+					   default: ;
 					endcase
 					
 				`ALU_LOGICAL_UNIT:
@@ -595,6 +598,7 @@ module alu(
 						`ALU_CLR: begin A_C = 8'b0; end
 
 						`ALU_NOT: begin A_C = ~A; end									
+					   default: ;
 					endcase
 					
 			`ALU_TRANSFER_UNIT:
@@ -736,6 +740,7 @@ module alu(
 							
 						end
 						`ALU_SWAP_NIBBLE : begin A_C = {A[3:0],A[7:4]};end
+					   default: ;
 					endcase
 					
 				`ALU_BOOLEAN_UNIT:
@@ -879,22 +884,22 @@ module alu(
 												else if (des_info_in[4:3]==2'b11)begin
 														PSW_C[des_info_in[7:5]]=PSW[7];end
 												else if (des_info_in[2:0]==3'b010)begin
-														DPTR_C[des_info_in[7:5]]=PSW[7];end
+														DPTR_C[{1'b0, des_info_in[7:5]}]=PSW[7];end
 												else if (des_info_in[2:0]==3'b011)begin
 														DPTR_C[{1'b1,des_info_in[2:0]}]=PSW[7];end
 												else if (des_info_in[2:0]==3'b100)begin
-														PC_C[des_info_in[7:5]]=PSW[7];end
+														PC_C[{1'b0, des_info_in[7:5]}]=PSW[7];end
 												else if (des_info_in[2:0]==3'b101)begin
 														PC_C[{1'b1,des_info_in[2:0]}]=PSW[7];end
 												else if (des_info_in[2:0]==3'b110)begin
-														SP_C[des_info_in[7:5]]=PSW[7];end
+														SP_C[{1'b0, des_info_in[7:5]}]=PSW[7];end
 												else if (des_info_in[2:0]==3'b111)begin
 														SP_C[{1'b1,des_info_in[2:0]}]=PSW[7];end
 												
 											end
 											else begin
 												for(i = 0;i < 8;i=i+1)
-														if (i==src_info_in[2:0])
+														if (i=={29'b0, src_info_in[2:0]})
 																des_data_out_C[i] = PSW[7];
 														else
 																des_data_out_C[i] = src_data_in[i];
@@ -902,10 +907,14 @@ module alu(
 									end
 							end
 
+					   default: ;
 					endcase
+			   default: ;
 			endcase
 		end	
 	end
 
 		end
 	endmodule
+/* verilator lint_on UNUSEDPARAM */
+/* verilator lint_on UNUSEDSIGNAL */
