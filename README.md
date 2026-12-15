@@ -79,6 +79,6 @@ The resulting value is stored in the accumulator (ACC) and exposed through the e
 
 ---
 
-\<p align="center">
-&#x20; \<sub>Digital IC Design | Verilog HDL | ASIC Development\</sub>
-\</p>
+<p align="center">
+  <sub>Digital IC Design | Verilog HDL | ASIC Development</sub>
+</p>
