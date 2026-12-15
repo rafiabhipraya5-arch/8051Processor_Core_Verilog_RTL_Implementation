@@ -1,3 +1,5 @@
+/* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off UNUSEDPARAM */
 `include "defines.v"
 
 module top(rst,clk,acc);
@@ -77,6 +79,7 @@ always@(posedge clk)
       if(!stall_dec_delay) next_state = S2;
     S2:
       next_state = NONE;
+    default: ;
   endcase
   end
 
@@ -140,3 +143,5 @@ always@(posedge clk) begin
 end
 
 endmodule
+/* verilator lint_on UNUSEDPARAM */
+/* verilator lint_on UNUSEDSIGNAL */
