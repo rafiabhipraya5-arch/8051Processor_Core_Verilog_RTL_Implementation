@@ -1,10 +1,12 @@
 # 8051 Processor Core
 
-\<p align="center">   \<strong>Verilog RTL Design | ASIC Implementation | Tiny Tapeout\</strong> \</p>
+<p align="center">
+  <strong>Verilog RTL Design | ASIC Implementation | Tiny Tapeout</strong>
+</p>
 
-\<p align="center">   An 8051-based processor core designed using Verilog HDL, exploring digital architecture and ASIC implementation through the Tiny Tapeout platform. \</p>
-
----
+<p align="center">
+  An 8051-based processor core designed using Verilog HDL, exploring digital architecture and ASIC implementation through the Tiny Tapeout platform.
+</p>
 
 ## Overview
 
