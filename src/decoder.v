@@ -1,3 +1,5 @@
+/* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off UNUSEDPARAM */
 `include "defines.v"
 module decode(clk,rst,ins0,ins1,ins2,source0,dest0,alu,op_length,pc_branch,pc_reladdr,pc_absaddr,branch_valid,branch_test,flush,nop_dec,stall,stall_addr);
 
@@ -27,7 +29,7 @@ assign nop_dec = (!(|ins0) || (ins0 == `LJMP)) ? 1'b1 : 1'b0;
 //always@(*) begin
 //  pc_branch = 2'b0;
 //  pc_reladdr = 8'b0;
-//  pc_absaddr = 8'b0;
+//  pc_absaddr = 16'b0;
 //	casex(ins0)
 //		`SJMP : 	begin pc_branch = 2'b10; pc_reladdr = ins1; end
 //		`LJMP : 	begin pc_branch = 2'b11; pc_absaddr = {ins1,ins2}; end
@@ -71,6 +73,7 @@ always@(*) begin
 		(ins0 == `JZ) || 
 		(ins0 == `JNZ)))
           next_state = WAIT;
+    default: ;
   endcase
 end
 always@(posedge clk)
@@ -81,7 +84,7 @@ always@(*) begin
 	flush = 1'b0;
 	pc_branch = 2'b0;
   	pc_reladdr = 8'b0;
-  	pc_absaddr = 8'b0;
+  	pc_absaddr = 16'b0;
 	if (branch_valid && branch_test) begin
 		flush = 1'b1;
 		
@@ -110,7 +113,7 @@ end
 
 always@(*)
 begin
-        casex (ins0)
+        casez (ins0)
           `ACALL  : op_length = 2'h2;
           `AJMP   : op_length = 2'h2;
 
@@ -186,7 +189,7 @@ end
 
 always@(*) begin
 	
-casex(ins0)
+casez(ins0)
 	`ADD_C	  : alu = 6'b0;
 	`ADD_D	  : alu = 6'b0;
 	`ADD_I	  : alu = 6'b0;
@@ -222,7 +225,6 @@ casex(ins0)
 	`ANL_I	  : alu = 6'b10000;
 	`ANL_R	  : alu = 6'b10000;
   
-	`ANL_C	  : alu = 6'b10100;
 	`ANL_AD	  : alu = 6'b10100;
   
 	`ORL_C	  : alu = 6'b10001;
@@ -230,7 +232,6 @@ casex(ins0)
 	`ORL_I	  : alu = 6'b10001;
 	`ORL_R	  : alu = 6'b10001;
   
-	`ORL_C	  : alu = 6'b10101;
 	`ORL_AD	  : alu = 6'b10101;
   
 	`XRL_C	  : alu = 6'b10010;
@@ -264,13 +265,10 @@ casex(ins0)
 	`MOV_AI	  : alu = 6'b01000;
 	`MOV_DI	  : alu = 6'b01000;
 	`MOV_CI	  : alu = 6'b01000;
-	`MOV_I	  : alu = 6'b01000;
-	`MOV_AI	  : alu = 6'b01000;
 
 	`XCH_R	  : alu = 6'b01011;
 	`XCH_D	  : alu = 6'b01011;
 	`XCH_I	  : alu = 6'b01011;
-	`XCH_D	  : alu = 6'b01011;
 
   	`SWAP     : alu = 6'b01111;
 	
@@ -328,7 +326,7 @@ end
 
 always@(*) begin
 	
-casex(ins0)
+casez(ins0)
 
 	///////////////////////////////////////
   	`CJNE_I   	: dest0 = {9'b0,ins1};
@@ -435,7 +433,7 @@ casex(ins0)
 
 endcase
 
-casex(ins0)
+casez(ins0)
 
 	`CJNE_C		: source0 = {3'b101,7'b0,ins1};			
 	`CJNE_D		: source0 = {3'b100,7'b0,ins1};			
@@ -548,3 +546,5 @@ endcase
 end
 
 endmodule
+/* verilator lint_on UNUSEDPARAM */
+/* verilator lint_on UNUSEDSIGNAL */
