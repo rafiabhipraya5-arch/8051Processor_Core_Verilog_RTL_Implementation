@@ -31,7 +31,7 @@ module pc_module(
 		else if (pc_branch_in == 2'b11)
 			insfetch_pc_out = absaddr_in;
 		else if (pc_inc_in)
-			insfetch_pc_out = PC + incval_in;
+			insfetch_pc_out = PC + {14'b0, incval_in};
 		else
 			insfetch_pc_out = PC;
 	end
