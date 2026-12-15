@@ -3,46 +3,46 @@
 //
 
 //op_code [4:0]
-`define ACALL 	8'bxxx1_0001 // absolute call
-`define AJMP 	8'bxxx0_0001 // absolute jump
+`define ACALL 	8'b???1_0001 // absolute call
+`define AJMP 	8'b???0_0001 // absolute jump
 
 //op_code [7:3]
-`define INC_R 	8'b0000_1xxx // increment Rn
-`define DEC_R 	8'b0001_1xxx // decrement reg Rn=Rn-1
-`define ADD_R 	8'b0010_1xxx // add A=A+Rx
-`define ADDC_R 	8'b0011_1xxx // add A=A+Rx+c
-`define ORL_R 	8'b0100_1xxx // or A=A or Rn
-`define ANL_R 	8'b0101_1xxx // and A=A^Rx
-`define XRL_R 	8'b0110_1xxx // XOR A=A XOR Rn
-`define MOV_CR 	8'b0111_1xxx // move Rn=constant
-`define MOV_RD 	8'b1000_1xxx // move (direct)=Rn
-`define SUBB_R 	8'b1001_1xxx // substract with borrow  A=A-c-Rn
-`define MOV_DR 	8'b1010_1xxx // move Rn=(direct)
-`define CJNE_R 	8'b1011_1xxx // compare and jump if not equal; Rx<>constant
-`define XCH_R 	8'b1100_1xxx // exchange A<->Rn
-`define DJNZ_R 	8'b1101_1xxx // decrement and jump if not zero
-`define MOV_R 	8'b1110_1xxx // move A=Rn
-`define MOV_AR 	8'b1111_1xxx // move Rn=A
+`define INC_R 	8'b0000_1??? // increment Rn
+`define DEC_R 	8'b0001_1??? // decrement reg Rn=Rn-1
+`define ADD_R 	8'b0010_1??? // add A=A+Rx
+`define ADDC_R 	8'b0011_1??? // add A=A+Rx+c
+`define ORL_R 	8'b0100_1??? // or A=A or Rn
+`define ANL_R 	8'b0101_1??? // and A=A^Rx
+`define XRL_R 	8'b0110_1??? // XOR A=A XOR Rn
+`define MOV_CR 	8'b0111_1??? // move Rn=constant
+`define MOV_RD 	8'b1000_1??? // move (direct)=Rn
+`define SUBB_R 	8'b1001_1??? // substract with borrow  A=A-c-Rn
+`define MOV_DR 	8'b1010_1??? // move Rn=(direct)
+`define CJNE_R 	8'b1011_1??? // compare and jump if not equal; Rx<>constant
+`define XCH_R 	8'b1100_1??? // exchange A<->Rn
+`define DJNZ_R 	8'b1101_1??? // decrement and jump if not zero
+`define MOV_R 	8'b1110_1??? // move A=Rn
+`define MOV_AR 	8'b1111_1??? // move Rn=A
 
 //op_code [7:1]
-`define ADD_I 	8'b0010_011x // add A=A+@Ri
-`define ADDC_I 	8'b0011_011x // add A=A+@Ri+c
-`define ANL_I 	8'b0101_011x // and A=A^@Ri
-`define CJNE_I 	8'b1011_011x // compare and jump if not equal; @Ri<>constant
-`define DEC_I 	8'b0001_011x // decrement indirect @Ri=@Ri-1
-`define INC_I 	8'b0000_011x // increment @Ri
-`define MOV_I 	8'b1110_011x // move A=@Ri
-`define MOV_ID 	8'b1000_011x // move (direct)=@Ri
-`define MOV_AI 	8'b1111_011x // move @Ri=A
-`define MOV_DI 	8'b1010_011x // move @Ri=(direct)
-`define MOV_CI 	8'b0111_011x // move @Ri=constant
-`define MOVX_IA 8'b1110_001x // move A=(@Ri)
-`define MOVX_AI 8'b1111_001x // move (@Ri)=A
-`define ORL_I 	8'b0100_011x // or A=A or @Ri
-`define SUBB_I 	8'b1001_011x // substract with borrow  A=A-c-@Ri
-`define XCH_I 	8'b1100_011x // exchange A<->@Ri
-`define XCHD 	8'b1101_011x // exchange digit A<->Ri
-`define XRL_I 	8'b0110_011x // XOR A=A XOR @Ri
+`define ADD_I 	8'b0010_011? // add A=A+@Ri
+`define ADDC_I 	8'b0011_011? // add A=A+@Ri+c
+`define ANL_I 	8'b0101_011? // and A=A^@Ri
+`define CJNE_I 	8'b1011_011? // compare and jump if not equal; @Ri<>constant
+`define DEC_I 	8'b0001_011? // decrement indirect @Ri=@Ri-1
+`define INC_I 	8'b0000_011? // increment @Ri
+`define MOV_I 	8'b1110_011? // move A=@Ri
+`define MOV_ID 	8'b1000_011? // move (direct)=@Ri
+`define MOV_AI 	8'b1111_011? // move @Ri=A
+`define MOV_DI 	8'b1010_011? // move @Ri=(direct)
+`define MOV_CI 	8'b0111_011? // move @Ri=constant
+`define MOVX_IA 8'b1110_001? // move A=(@Ri)
+`define MOVX_AI 8'b1111_001? // move (@Ri)=A
+`define ORL_I 	8'b0100_011? // or A=A or @Ri
+`define SUBB_I 	8'b1001_011? // substract with borrow  A=A-c-@Ri
+`define XCH_I 	8'b1100_011? // exchange A<->@Ri
+`define XCHD 	8'b1101_011? // exchange digit A<->Ri
+`define XRL_I 	8'b0110_011? // XOR A=A XOR @Ri
 
 //op_code [7:0]
 `define ADD_D 	8'b0010_0101 // add A=A+(direct)
